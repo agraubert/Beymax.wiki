@@ -38,7 +38,17 @@ There are three main decorators you can use when building your bot:
 
   Use this decorator to run the decorated function on any message for which _predicate_ is true. The _predicate_  should be a function that takes two arguments: the bot itself, and the `discord.message` object issued. It should then return True or False to indicate if the decorated function should run. The function you decorate should take three arguments: The bot itself, the `discord.message` object issued, and an array of lowercased words in the message (useful for getting command parameters).
 
+### The `subscribe` decorator
 
----
+There is one final decorator which, while used less often, is much more powerful. 
 
-More to come
+* CoreBot.subscribe(_event_):
+
+  Use this decorator to run the decorated function whenever the specified _event_ is dispatched. _event_ is a string and there are many types of events. The decorated function should take the bot itself, followed by the name of the event, followed by a variable number of arguments (depending on the specific event). The builtin discord api dispatches events such as 'ready', 'reaction_add', 'message_delete' and [many more](https://discordapp.com/developers/docs/topics/gateway#commands-and-events-gateway-events). Additionally, Beymax commands, tasks, and special handlers are dispatched as events:
+  - Commands are dispatched as '!command' (if a user sends a message starting with '!command', ie: `!poll` dispatches a `!poll` event). This event is special and is not recommended to be subscribed to for permissions reasons. Subscribed functions to any command event will run regardless of permissions models in place. Only the command function itself (decorated by `add_command`) will have permissions checked
+  - Tasks are dispatched as `task:function_name` ( so if you define a function named `cleanup_data` and decorate it with `add_task`, the task event would be `task:cleanup_data`).
+  - Special handlers are dispatched as `special:function_name` (so if you define a function named `delete_message` and decorate it with `add_special`, the special event would be `special:delete_message`)
+
+  Additionally, for **all events**, the framework will dispatch `before` and `after` events. These allow for finer control of timing. For an event named `event`, `before:event` is dispatched immediately. `event` will be dispatched after the last `before:event` subscriber finishes, and `after:event` will be dispatched after the last `event` handler.
+
+  Finally, when the bot shuts down gracefully, a `cleanup` event is dispatched, allowing any cleanup tasks to be taken care of. It is recommended that the discord api not be used during this event as, due to the nature of asynchronous loops, there is no guarantee that the discord gateway will remain active throughout this event.
