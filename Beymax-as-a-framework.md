@@ -26,9 +26,12 @@ There are three main decorators you can use when building your bot:
 
 **NOTE:** Any function decorated using these decorators should be an **async** function (ie: `async def`)
 
-* CoreBot.add_command(_*commands_):
+* CoreBot.add_command(_command_, _\*spec_, _aliases_=None, _delimiter_=None, _empty_=False, _\*\*kwargs_):
 
-  Use this decorator to run the decorated function whenever any of the given _commands_ are issued. The function you decorate should take three arguments: The bot itself, the `discord.message` object issued, and an array of lowercased words in the message (useful for getting command parameters).
+  Use this decorator to run the decorated function whenever the given _command_ is issued. You may also provide a list of _aliases_ which will also trigger the command. There are two command
+APIs, both with their own advantages.
+  * If any values for _spec_ are provided, or _empty_ is set to a `True` value, the command will use the Argparse API. In this API, each value of _spec_ should be a NamedTuple returned by `bots.args.Arg()`, which follows the `argparse.ArgumentParser.add_argument()` signature. The exception being that `Arg()` takes a keyword _remainder_, which if set to `True`, sets _nargs_ to `argparse.REMAINDER`. This is simply a convenience. Additionally, if _type_ is set to 'extra', an additional argument will be added called `extra` which is an `argparse.REMAINDER` type argument. When the command is invoked, the users's message is passed through an `ArgumentParser` before being passed to the command. If the parsing succeeds, then the command will be invoked with three arguments: The bot itself, the `discord.message` object issued, and an `argparse.Namespace` object containing the parsed arguments. If parsing fails, the command is not invoked, and instead Beymax will print a usage message to the channel. If _empty_ is `True`, the Argparse API will fail to parse (and print a usage message) if any arguments are provided to the command. _kwargs_ are used in the constructor of the `ArgumentParser` used to parse command arguments
+   * If _spec_ is not provided and _empty_ is false, the command will use the Legacy API. In this API, the function you decorate should take three arguments: The bot itself, the `discord.message` object issued, and an array of lowercased words in the message (useful for getting command parameters). 
 
 * CoreBot.add_task(_interval_):
 
