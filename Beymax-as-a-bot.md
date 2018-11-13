@@ -26,8 +26,8 @@ The starting point is `main.py`, where we have the reference implementation of B
   Each of these lines enables a specific set of features for Beymax. If there are any you wish to disable, you can delete the line that lists them. We recommend keeping `EnableHelp` as the help system is useful for assisting your users with different commands
 
 3. Set your configuration
-  See the Configuration page to set up `config.yml` so Beymax works the way you want
+  See the [Configuration](https://github.com/agraubert/Beymax/wiki/Configuring-Beymax) page to set up `config.yml` so Beymax works the way you want
 4. Set your permissions
-  See the Permissions page to set up `permissions.yml` so Beymax works the way you want
+  See the [Permissions](https://github.com/agraubert/Beymax/wiki/Permissions) page to set up `permissions.yml` so Beymax works the way you want
 5. Set your token
   See the `INSTALL.md` file for instructions on setting up a bot account. Then create a file called `token.txt` which contains your bot's token (and nothing else).
