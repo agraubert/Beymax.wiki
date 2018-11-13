@@ -1,5 +1,7 @@
 # Framework
 
+**This page contains documentation for the Beymax framework.** If you're making a bot using the pre-made suites and looking for documentation of the various commands, you're in the wrong place. Checkout one of the sub-bots listed on the right
+
 Beymax started as a bot for our own discord server, but its features expanded we needed an easier way to manage it. Beymax's API was written with extensibility in mind, which is why it's useful as a framework for your own bots. You add the features you want, and let us handle the foundation.
 
 The central class in the framework is `bots.core.CoreBot` which can be imported as `beymax.CoreBot`. For most use cases, you will not need to derive your own class from the CoreBot. All the features you need can be tacked onto an instance of the bot during startup.
