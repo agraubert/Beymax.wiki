@@ -1,5 +1,7 @@
 # CoreBot (class)
 
+**This page contains documentation for the Beymax framework.** If you're making a bot using the pre-made suites and looking for documentation of the various commands, you're in the wrong place. Checkout one of the sub-bots listed on the right
+
 This is the center of the API. This class extends from `discord.Client` and adds several features, such as decorators for easily registering commands or background tasks, as well as utilities for message parsing when sending.
 
 * add_command(_command_, _\*spec_, _aliases_=`None`, _delimiter_=`None`, _empty_=`False`, _\*\*kwargs_)
