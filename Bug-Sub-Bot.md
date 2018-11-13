@@ -6,7 +6,7 @@ This suite can also be useful for managing user feedback or generic issue tracki
 
 ## Channels
 
-This suite reserves the **bugs** channel
+This suite reserves the **bugs** channel reference
 
 ## Commands
 
