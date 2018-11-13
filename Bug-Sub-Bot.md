@@ -4,6 +4,10 @@ This sub-bot adds utilities for bug tracking and management. To enable this suit
 
 This suite can also be useful for managing user feedback or generic issue tracking
 
+## Channels
+
+This suite reserves the **bugs** channel
+
 ## Commands
 
 * !bug \<feedback or bug report ...\> : Opens a new ticket with the feedback
