@@ -1,5 +1,7 @@
 # Synchronized Databases
 
+**This page contains documentation for the Beymax framework.** If you're making a bot using the pre-made suites and looking for documentation of the various commands, you're in the wrong place. Checkout one of the sub-bots listed on the right
+
 Often commands and tasks need to save and read data which persists even if the bot is restarted. However, since coroutines may be paused and run out of order as they await other tasks, synchronized access to these resources is required.
 
 * Database(_filename_, _default_=`None`)
