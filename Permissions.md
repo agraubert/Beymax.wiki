@@ -127,12 +127,12 @@ allow:
 Because the first rule only lists one user, 'just_me#1234' would not have access to the `!bid` command.
 
 ```yaml
-role: moderator
+- role: moderator
 allow:
   - $all
 underscore: false
 
-role: admin
+- role: admin
 underscore: true
 ```
 
