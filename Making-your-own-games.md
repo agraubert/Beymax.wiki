@@ -6,6 +6,9 @@ Just like the rest of the bot, the game system was designed with extensibility i
 
 Game Systems are classes which must derive from `bots.game_systems.GameSystem`. Additionally, for more complex games, you may derive from `bots.game_systems.PhasedGame`, which derives from `GameSystem`.
 
+Once you've fully implemented your game system, you can enable it by modifying `bots/games.py` and adding the **class** (not an instance) to the `SYSTEMS` array near the top of the file.  Right now, that array looks like:
+`SYSTEMS = [StorySystem, PokerSystem]` because those are the only two implementations
+
 ## Stateless games
 
 If your game is stateless (input from players is always handled the same way) or the state is stored external to the python code, you should derive from `GameSystem`. This is the root class and defines a minimal set of functions that your class must implement to respond to events from the bot.
